@@ -1,3 +1,5 @@
+// raiz do site: "../" quando a pagina esta em pages/, "./" no index
+const BASE = window.location.pathname.includes("/pages/") ? "../" : "./";
 let isLoggedIn = sessionStorage.getItem("isLoggedIn");
 
 if (isLoggedIn === null) {
@@ -16,7 +18,7 @@ document.querySelectorAll(".cards a").forEach(link => {
 
     localStorage.setItem("areaSelecionada", area);
 
-    window.location.href = `./pages/conteudos_${area}.html`;
+    window.location.href = `${BASE}pages/conteudos_${area}.html`;
   });
 });
 
@@ -32,13 +34,13 @@ window.addEventListener("load", () => {
     if (isLoggedIn) {
       if (!window.location.pathname.endsWith("index.html") && 
           !window.location.pathname.endsWith("/")) {
-        window.location.href = "/index.html";
+        window.location.href = `${BASE}index.html`;
       }
     } else {
       if (!window.location.pathname.endsWith("home.html") && 
           !window.location.pathname.endsWith("login.html") &&
           !window.location.pathname.endsWith("signin.html")) {
-        window.location.href = "./pages/home.html";
+        window.location.href = `${BASE}pages/home.html`;
       }
     }
   }

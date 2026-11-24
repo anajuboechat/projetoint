@@ -29,7 +29,7 @@ onAuthStateChanged(auth, (user) => {
   } else {
     showToast("Você precisa estar logado!");
     setTimeout(() => {
-      window.location.href = "../login/login.html";
+      window.location.href = "./login.html";
     }, 1000);
   }
 });

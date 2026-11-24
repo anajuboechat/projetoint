@@ -20,7 +20,7 @@ let uid = null;
 
 onAuthStateChanged(auth, (user) => {
   if (user) uid = user.uid;
-  else window.location.href = "../login.html";
+  else window.location.href = "./login.html";
 });
 
 document.addEventListener("DOMContentLoaded", () => {

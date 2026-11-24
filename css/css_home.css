@@ -1,15 +1,4 @@
-@font-face {
-    font-family: 'Montserrat';
-    src: url('../assets/fontes/Montserrat-Regular.ttf') format('truetype');
-    font-weight: 400;
-}
-
-@font-face {
-    font-family: 'Montserrat';
-    src: url('../assets/fontes/Montserrat-Medium.ttf') format('truetype');
-    font-weight: 500;
-}
-
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap');
 body {
     margin: 0;
     font-family: 'Montserrat', sans-serif;

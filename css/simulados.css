@@ -53,3 +53,22 @@
       font-size: 2rem;
     }
 }
+/* simulados que ainda nao existem */
+.main.simulados .cards .card.em-breve {
+  position: relative;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.main.simulados .cards .card.em-breve:hover { transform: none; }
+.main.simulados .cards .card.em-breve::after {
+  content: "Em breve";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #4a6b3d;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}

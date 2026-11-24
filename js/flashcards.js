@@ -30,7 +30,7 @@ const nomes = { quimica:"Química", biologia:"Biologia", fisica:"Física" };
 let UID = null;
 
 onAuthStateChanged(auth, (user) => {
-  if (!user) return window.location.href = "../login.html";
+  if (!user) return window.location.href = "./login.html";
   UID = user.uid;
   carregarCategorias();
 });
