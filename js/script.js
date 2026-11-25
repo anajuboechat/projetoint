@@ -22,7 +22,8 @@ document.querySelectorAll(".cards a").forEach(link => {
   });
 });
 
-window.addEventListener("load", () => {
+// DOMContentLoaded: não espera as imagens terminarem de baixar para decidir para onde ir
+window.addEventListener("DOMContentLoaded", () => {
   const splash = document.querySelector(".splash");
   if (!splash) return;
 
@@ -51,20 +52,7 @@ window.addEventListener("load", () => {
     setTimeout(() => {
       sessionStorage.setItem("visited", "true");
       redirectAccordingToLogin();
-    }, 2500);
+    }, 400);
   }
 });
-
-document.querySelectorAll(".nav-link").forEach(link => {
-  link.addEventListener("click", function (e) {
-    e.preventDefault();
-    const loading = document.getElementById("loading");
-
-    loading.classList.remove("hidden");
-    loading.classList.add("fade-in");
-
-    setTimeout(() => {
-      window.location.href = this.href;
-    }, 1200);
-  });
-});
+// os links do menu navegam direto (antes havia uma espera fixa de 1,2 s com tela de carregando)
