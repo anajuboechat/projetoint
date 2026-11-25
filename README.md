@@ -24,6 +24,16 @@ python -m http.server 8000
 
 Depois abra `http://localhost:8000`.
 
+## Testes
+- `node tests/revisao.test.mjs`: agendamento da revisão dos flashcards.
+- `tests/e2e/test_site.py`: passa por todas as páginas com Playwright (design, console e fluxos principais). O Firebase real é trocado por um falso em memória (`tests/e2e/fake-firebase.js`), então nada é gravado no projeto.
+
+```bash
+pip install playwright && python -m playwright install chromium
+python -m http.server 8767
+BASE=http://127.0.0.1:8767 python tests/e2e/test_site.py
+```
+
 ## Estrutura
 ```
 index.html      página inicial (com tela de abertura)

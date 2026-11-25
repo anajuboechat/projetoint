@@ -62,21 +62,37 @@ onAuthStateChanged(auth, async (user) => {
     const labels = [];
     const values = [];
 
+    // "S1" vira "1º Simulado ENEM"; a data vem em ISO do simulado-questoes.js
+    const nomeDe = (id, r) => r.nomeSimulado || (/^S\d+$/.test(id) ? `${id.slice(1)}º Simulado ENEM` : id);
+    const dataDe = (d) => {
+      const t = Date.parse(d);
+      return Number.isNaN(t) ? (d || "Sem data") : new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
+    };
+
     Object.keys(dados).forEach((id) => {
-
       const r = dados[id];
-
-      const nomeSimulado = r.nomeSimulado || id;
+      const nomeSimulado = nomeDe(id, r);
       const nota = r.nota || r.acertos || 0;
-      const data = r.data || "Sem data";
+      const total = r.totalQuestoes || 0;
 
-      lista.innerHTML += `
-        <div class="item-resultado">
-          <h3>${nomeSimulado}</h3>
-          <p><strong>Acertos:</strong> ${nota}</p>
-          <p><strong>Data:</strong> ${data}</p>
-        </div>
-      `;
+      const item = document.createElement("article");
+      item.className = "item-resultado";
+      const h3 = document.createElement("h3");
+      h3.textContent = nomeSimulado;
+      const quando = document.createElement("span");
+      quando.className = "item-data";
+      quando.textContent = dataDe(r.data);
+      const nums = document.createElement("p");
+      nums.className = "item-nota";
+      nums.innerHTML = total ? `<b>${nota}</b> de ${total} acertos` : `<b>${nota}</b> acertos`;
+      item.append(h3, quando, nums);
+      if (total) {
+        const barra = document.createElement("div");
+        barra.className = "item-barra";
+        barra.innerHTML = `<div style="width:${Math.round((nota / total) * 100)}%"></div>`;
+        item.appendChild(barra);
+      }
+      lista.appendChild(item);
 
       labels.push(nomeSimulado);
       values.push(nota);
@@ -87,12 +103,17 @@ onAuthStateChanged(auth, async (user) => {
       data: {
         labels,
         datasets: [{
-          label: "Evolução dos Acertos",
+          label: "Acertos por simulado",
           data: values,
           borderWidth: 3,
-          tension: 0.3
+          tension: 0.3,
+          borderColor: "#3d6a2f",
+          backgroundColor: "#dcebc8",
+          pointBackgroundColor: "#3d6a2f",
+          pointRadius: 5
         }]
-      }
+      },
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }, plugins: { legend: { display: false } } }
     });
 
   } catch (err) {

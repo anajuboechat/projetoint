@@ -181,3 +181,8 @@ body { flex-direction: column !important; }
 .clear-button:hover { background-color: #fbeceb !important; }
 .empty-message { color: var(--t-texto-suave); }
 .card:not(:has(img)) { justify-content: center !important; text-align: center; }
+
+/* perfil: e-mail só leitura e caixas de vestibular */
+.input-field.noborder { background-color: #f7f5f0 !important; border: 1.5px solid var(--t-linha) !important; border-radius: 12px !important; color: var(--t-texto-suave); }
+.checklist input[type="checkbox"] { background-color: var(--t-branco) !important; border-color: var(--t-linha) !important; }
+.checklist input[type="checkbox"]:checked { background-color: var(--t-verde) !important; border-color: var(--t-verde) !important; }
