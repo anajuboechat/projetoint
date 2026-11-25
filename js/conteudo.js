@@ -21,6 +21,14 @@ const topico = params.get("topico");
 const area = params.get("area");
 
 document.getElementById("tituloTopico").innerText = topico;
+const nomesArea = { quimica: "Química", biologia: "Biologia", fisica: "Física" };
+if (nomesArea[area]) {
+    document.getElementById("rotuloArea").textContent = nomesArea[area];
+    const voltar = document.getElementById("voltarArea");
+    voltar.href = `conteudos_${area}.html`;
+    voltar.textContent = `← Conteúdos de ${nomesArea[area]}`;
+    document.title = `${topico} · MedVest+`;
+}
 
 
 const caminho = `conteudo/${area}/${topico}`;

@@ -55,6 +55,10 @@ const topico = params.get("topico");
 const area = params.get("area");
 
 document.getElementById("tituloTopico").innerText = topico;
+const nomesArea = { quimica: "Química", biologia: "Biologia", fisica: "Física" };
+document.getElementById("rotuloArea").textContent = nomesArea[area] || "";
+document.getElementById("voltarConteudo").href = `conteudo.html?topico=${encodeURIComponent(topico)}&area=${encodeURIComponent(area)}`;
+document.title = `Questões · ${topico} · MedVest+`;
 
 let questoes = [];
 let index = 0;
@@ -106,17 +110,20 @@ function mostrarQuestao() {
   const q = questoes[index];
   const enunciadoHTML = processarEnunciado(q.enunciado);
 
-  document.getElementById("textoQuestao").innerHTML = `${index + 1}) ${enunciadoHTML}`;
+  document.getElementById("textoQuestao").innerHTML = enunciadoHTML;
 
   const areaAlt = document.getElementById("alternativas");
   areaAlt.innerHTML = "";
+  confirmada = false;
 
   q.alternativas.forEach((texto, i) => {
-    const div = document.createElement("div");
+    const div = document.createElement("button");
+    div.type = "button";
     div.className = "alternativa";
 
+    // texto vem do banco de questões da equipe e pode ter marcação, como o enunciado
     div.innerHTML = `
-      <div class="bolinha">${letras[i]}</div>
+      <span class="bolinha">${letras[i]}</span>
       <span class="textinho">${texto}</span>
     `;
 
@@ -124,10 +131,18 @@ function mostrarQuestao() {
     areaAlt.appendChild(div);
   });
 
-  document.getElementById("resultadoResposta").innerHTML = "";
+  const res = document.getElementById("resultadoResposta");
+  res.innerHTML = "";
+  res.className = "resultado";
+  document.getElementById("btnConfirmar").disabled = false;
+  document.getElementById("btnAnterior").disabled = index === 0;
+  document.getElementById("btnProxima").disabled = index === questoes.length - 1;
 }
 
+let confirmada = false;
+
 function selecionarAlternativa(i, div) {
+  if (confirmada) return;
   alternativaSelecionada = i;
   document.querySelectorAll(".alternativa").forEach(a =>
     a.classList.remove("selecionada")
@@ -176,16 +191,23 @@ document.getElementById("btnConfirmar").onclick = async () => {
     respondidasLocal[idQuestao] = true;
   }
 
-  if (acertou) {
-    div.innerHTML = `<p style="color:green">✔ Acertou! (${corretaLetra})</p>`;
-  } else {
-    div.innerHTML = `<p style="color:red">✘ Errou! (${corretaLetra})</p>`;
-  }
+  // marca a certa em verde e, se errou, a escolhida em vermelho; trava as alternativas
+  confirmada = true;
+  const alts = document.querySelectorAll(".alternativa");
+  alts.forEach(a => { a.disabled = true; });
+  if (alts[corretaIndice]) alts[corretaIndice].classList.add("certa");
+  if (!acertou && alts[alternativaSelecionada]) alts[alternativaSelecionada].classList.add("errada");
+  document.getElementById("btnConfirmar").disabled = true;
+
+  div.className = `resultado ${acertou ? "ok" : "erro"}`;
+  div.innerHTML = acertou
+    ? `<p><strong>Acertou!</strong> A resposta é a ${corretaLetra}.</p>`
+    : `<p><strong>Não foi dessa vez.</strong> A resposta certa é a ${corretaLetra}.</p>`;
 
   atualizarProgresso();
 
   if (jaRespondida.exists()) {
-    div.innerHTML += `<p style="color:#555; margin-top:6px;">⚠ Você já respondeu esta questão antes.</p>`;
+    div.innerHTML += `<p class="ja-respondida">Você já tinha respondido esta questão antes, então ela não conta de novo no seu histórico.</p>`;
     return;
   }
 
@@ -198,8 +220,10 @@ document.getElementById("btnConfirmar").onclick = async () => {
 };
 
 function atualizarProgresso() {
-  document.getElementById("progresso").innerText =
-    `Questão ${index + 1} de ${questoes.length} — ✔ ${acertos} | ✘ ${erros}`;
+  document.getElementById("progresso").innerText = `Questão ${index + 1} de ${questoes.length}`;
+  document.getElementById("nAcertos").textContent = acertos;
+  document.getElementById("nErros").textContent = erros;
+  document.getElementById("barraQ").style.width = `${questoes.length ? ((index + 1) / questoes.length) * 100 : 0}%`;
 }
 
 carregar();

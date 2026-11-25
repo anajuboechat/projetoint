@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Questões</title>
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/questoes.css">
-  <link rel="icon" href="../assets/images/logo.png" />
+    <link rel="icon" href="../assets/images/logo.png" />
   <link rel="stylesheet" href="../css/tema.css?v=8">
+  <link rel="stylesheet" href="../css/materia.css?v=1">
   <script src="../js/menu-ativo.js?v=2" defer></script>
 </head>
 
@@ -27,29 +27,36 @@
     <img class="imagenzinha_da_logo" src="../assets/images/logo.png" alt="logo">
   </div>
 
-  <div class="main">
-    <div class="title">
-      <h1 id="tituloTopico">Questões</h1>
-      <p id="progresso">Carregando...</p>
-    </div>
-
-    <div class="questao-box">
-      <div id="textoQuestao">Carregando questão...</div>
-
-      <div id="alternativas"></div>
-
-      <div class="controle">
-        <button id="btnAnterior">Anterior</button>
-        <button id="btnConfirmar">Confirmar Resposta</button>
-        <button id="btnProxima">Próxima</button>
+  <main class="main materia-pagina">
+    <a class="voltar" id="voltarConteudo" href="../index.html">← Voltar ao conteúdo</a>
+    <div class="questoes-cab">
+      <div>
+        <p class="rotulo" id="rotuloArea"></p>
+        <h1 id="tituloTopico">Questões</h1>
       </div>
-
-      <div id="resultadoResposta" style="margin-top:15px; font-size:1.1rem;"></div>
-
+      <div class="placar" aria-label="Placar">
+        <span class="p-certo" title="Acertos">✔ <b id="nAcertos">0</b></span>
+        <span class="p-errado" title="Erros">✘ <b id="nErros">0</b></span>
+      </div>
     </div>
-  </div>
+    <div class="progresso-q">
+      <span id="progresso">Carregando...</span>
+      <div class="barra"><div class="barra-cheia" id="barraQ"></div></div>
+    </div>
 
-  <script type="module" src="../js/questoes.js"></script>
+    <article class="questao-box">
+      <div id="textoQuestao" class="enunciado">Carregando questão...</div>
+      <div id="alternativas" class="alternativas"></div>
+      <div id="resultadoResposta" class="resultado" aria-live="polite"></div>
+      <div class="controle">
+        <button id="btnAnterior" type="button" class="btn-cancel">← Anterior</button>
+        <button id="btnConfirmar" type="button" class="btn-primary">Confirmar resposta</button>
+        <button id="btnProxima" type="button" class="btn-cancel">Próxima →</button>
+      </div>
+    </article>
+  </main>
+
+  <script type="module" src="../js/questoes.js?v=2"></script>
 
 </body>
 </html>
