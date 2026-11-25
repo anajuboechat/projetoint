@@ -1,0 +1,162 @@
+/* Flashcards: lista de matérias e tela de revisão. Carregado depois do tema.css */
+[hidden] { display: none !important; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.estudo-pagina {
+    flex: 1;
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px clamp(16px, 4vw, 40px) 80px;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+.estudo-pagina h1 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 800; margin: 0; }
+.sub { margin: 6px 0 0; color: var(--t-texto-suave); font-size: 16px; }
+
+.estudo-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.btn-acao { display: inline-block; padding: 11px 22px !important; font-size: 15px !important; text-decoration: none; text-align: center; }
+.btn-grande { padding: 14px 32px !important; font-size: 16px !important; }
+.btn-link { display: inline-flex; align-items: center; padding: 10px 22px !important; text-decoration: none; white-space: nowrap; line-height: 1.2; }
+
+.busca { width: 100%; padding: 12px 16px; font-size: 16px; box-sizing: border-box; margin-bottom: 8px; }
+.dica { background: var(--t-branco); border: 1px dashed var(--t-linha); border-radius: 12px; padding: 16px 20px; color: var(--t-texto-suave); }
+
+/* lista de matérias */
+.disciplina { margin-top: 32px; }
+.disciplina-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.disciplina-cab img { width: 44px; height: 44px; object-fit: contain; background: var(--t-branco); border-radius: 50%; padding: 6px; box-shadow: var(--t-sombra); }
+.disciplina-cab h2 { font-size: 21px; margin: 0; }
+.materias-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.materia-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 44px 18px 18px;
+    background: var(--t-branco);
+    border: 1px solid var(--t-linha);
+    border-radius: 12px;
+    box-shadow: var(--t-sombra);
+    text-decoration: none;
+    color: var(--t-texto);
+    transition: border-color .15s, transform .15s;
+}
+.materia-card:hover { border-color: var(--t-verde); transform: translateY(-2px); }
+.materia-card strong { font-size: 17px; text-transform: capitalize; color: var(--t-verde-titulo); }
+.materia-card span { font-size: 14px; color: var(--t-texto-suave); }
+.materia-card .badge-hoje { align-self: flex-start; margin-top: 6px; padding: 2px 10px; border-radius: 50px; background: var(--t-verde-claro); color: var(--t-verde-casa); font-weight: 800; font-size: 12px; }
+.vazio { margin: 0; color: var(--t-texto-suave); font-size: 15px; }
+
+.excluir {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--t-texto-suave);
+    font-size: 14px;
+    cursor: pointer;
+}
+.excluir:hover { background: #fbeceb; color: var(--t-vermelho); }
+
+/* revisão */
+.voltar { display: inline-block; margin-bottom: 16px; font-weight: 700; color: var(--t-verde) !important; }
+.disciplina-rotulo { margin: 0 0 4px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--t-verde); }
+#categoryTitle { text-transform: capitalize; }
+
+.sessao { margin-top: 8px; }
+.progresso { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; font-size: 14px; font-weight: 700; color: var(--t-texto-suave); }
+.barra { flex: 1; height: 8px; border-radius: 50px; background: var(--t-linha); overflow: hidden; }
+.barra-cheia { height: 100%; width: 0; background: var(--t-verde); border-radius: 50px; transition: width .3s; }
+
+.cartao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 280px;
+    padding: 32px 28px;
+    border: 1px solid var(--t-linha);
+    border-radius: 16px;
+    background: var(--t-branco);
+    box-shadow: var(--t-sombra);
+    font: inherit;
+    color: var(--t-texto);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background-color .2s;
+}
+.cartao:hover { border-color: var(--t-verde); }
+.cartao.virado { cursor: default; border-color: var(--t-verde); }
+.cartao-lado { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--t-verde); }
+.cartao-texto { font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; line-height: 1.35; white-space: pre-wrap; }
+.cartao-resposta { display: block; width: 100%; padding-top: 16px; border-top: 1px dashed var(--t-linha); font-size: 19px; line-height: 1.5; color: var(--t-texto); white-space: pre-wrap; }
+
+.acoes { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.nota {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 140px;
+    padding: 12px 20px;
+    border-radius: 14px;
+    border: 1.5px solid transparent;
+    font: inherit;
+    cursor: pointer;
+    transition: transform .1s, filter .15s;
+}
+.nota strong { font-size: 16px; }
+.nota small { font-size: 12px; opacity: .8; }
+.nota:hover { filter: brightness(.96); }
+.nota:active { transform: scale(.96); }
+.nota-errei { background: #fbeceb; color: #8e1f1b; border-color: #f0c9c6; }
+.nota-dificil { background: #fdf3dc; color: #7a5300; border-color: #f2dfae; }
+.nota-acertei { background: #e6f2d8; color: var(--t-verde-casa); border-color: #c7e0ab; }
+.dica-teclas { text-align: center; margin-top: 18px; font-size: 13px; color: var(--t-texto-suave); }
+kbd { padding: 1px 6px; border: 1px solid var(--t-linha); border-bottom-width: 2px; border-radius: 5px; background: var(--t-branco); font-family: inherit; font-size: 12px; }
+
+.fim { margin-top: 8px; padding: 36px 28px; text-align: center; background: var(--t-branco); border: 1px solid var(--t-linha); border-radius: 16px; box-shadow: var(--t-sombra); }
+.fim h2 { font-size: 26px; margin: 0 0 8px; }
+.fim p { margin: 0 auto; max-width: 32em; color: var(--t-texto-suave); }
+.fim-numeros { display: flex; justify-content: center; gap: 28px; margin-top: 22px; }
+.fim-numeros div { display: flex; flex-direction: column; }
+.fim-numeros strong { font-family: 'Montserrat', sans-serif; font-size: 30px; color: var(--t-verde-titulo); }
+.fim-numeros span { font-size: 13px; color: var(--t-texto-suave); }
+
+.todos { margin-top: 32px; background: var(--t-branco); border: 1px solid var(--t-linha); border-radius: 12px; }
+.todos summary { padding: 16px 20px; font-weight: 800; cursor: pointer; color: var(--t-verde-titulo); }
+.todos ul { list-style: none; margin: 0; padding: 0 12px 12px; }
+.todos li { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 44px 12px 8px; border-top: 1px solid var(--t-linha); }
+.todos li div { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.todos li strong { font-size: 15px; }
+.todos li span { font-size: 14px; color: var(--t-texto-suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.todos li small { font-size: 12px; color: var(--t-texto-suave); white-space: nowrap; }
+.todos li .excluir { top: 50%; transform: translateY(-50%); }
+
+/* modal de confirmação */
+.confirm-backdrop { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(20, 28, 16, .45); z-index: 50; padding: 16px; }
+.confirm-backdrop.show { display: flex; }
+.confirm-box { width: 100%; max-width: 380px; padding: 24px; background: var(--t-branco); border-radius: 16px; box-shadow: 0 20px 40px rgba(0, 0, 0, .2); }
+.confirm-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 19px; color: var(--t-verde-titulo); }
+.confirm-text { margin: 8px 0 20px; color: var(--t-texto-suave); }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.confirm-actions button { padding: 9px 20px; font-size: 15px; cursor: pointer; }
+
+@media (max-width: 560px) {
+    .estudo-pagina { padding-top: 24px; }
+    .nota { min-width: 0; flex: 1; padding: 10px 8px; }
+    .cartao { min-height: 220px; padding: 24px 18px; }
+    .dica-teclas { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .materia-card, .barra-cheia, .nota, .cartao { transition: none; }
+}

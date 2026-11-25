@@ -157,3 +157,26 @@ body { flex-direction: column !important; }
 .layout > :not(.sidebar) { flex: 1; min-height: 0; overflow-y: auto; width: 100%; }
 #section-main { width: 100% !important; height: auto !important; background: transparent !important; }
 .main-content { height: 100% !important; }
+
+/* ===== notificações ===== */
+#section-main { align-items: flex-start !important; }
+.main-content { max-width: 720px !important; height: auto !important; padding: 40px clamp(16px, 4vw, 40px) 60px !important; }
+.notification-container { overflow: visible !important; padding: 0 !important; flex: none !important; }
+.notification-list { gap: 12px !important; }
+.notification-card {
+    display: grid !important;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: 16px !important;
+    min-height: 0 !important;
+    padding: 16px 18px !important;
+}
+.notification-icon { width: 44px !important; height: 44px !important; }
+.notification-title { font-size: 16px !important; font-weight: 600; line-height: 1.4; }
+.notification-date { position: static !important; grid-column: 2; grid-row: 2; font-size: 13px !important; color: var(--t-texto-suave); margin-top: -10px; }
+.delete-btn { position: static !important; grid-column: 3; grid-row: 1 / span 2; width: 32px !important; height: 32px !important; border-radius: 50% !important; padding: 9px !important; }
+.delete-btn:hover { background: #fbeceb !important; }
+.close-icon::before, .close-icon::after { background-color: var(--t-texto-suave) !important; }
+.clear-button { position: static !important; height: auto !important; padding: 12px 24px !important; margin-top: 24px !important; width: auto !important; align-self: center; background-color: var(--t-branco) !important; color: var(--t-vermelho) !important; border: 1.5px solid #f0c9c6 !important; }
+.clear-button:hover { background-color: #fbeceb !important; }
+.empty-message { color: var(--t-texto-suave); }

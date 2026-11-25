@@ -3,61 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Categoria</title>
+  <title>Revisar · MedVest+</title>
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/categoria.css">
   <link rel="icon" href="../assets/images/logo.png" />
-  <link rel="stylesheet" href="../css/tema.css?v=7">
+  <link rel="stylesheet" href="../css/tema.css?v=8">
+  <link rel="stylesheet" href="../css/estudo.css?v=3">
   <script src="../js/menu-ativo.js?v=2" defer></script>
 </head>
 <body>
 
   <div class="sidebar">
-    <h2><span class="logoo" style="color: #33ac49;">Med</span><span class="logoo">Vest</span><span class="logoo" style="color: red;">+</span></h2>
+    <h2><span class="logoo">Med</span><span class="logoo">Vest</span><span class="logoo">+</span></h2>
     <a href="../index.html" class="nav-link"><span>Início</span></a>
     <a href="./simulados.html" class="nav-link"><span>Simulados</span></a>
-    <a href="./flashcards.html" class="nav-link"><span>Flashcards</span></a>
+    <a href="./flashcards.html" class="nav-link ativo"><span>Flashcards</span></a>
     <a href="./notificacoes.html" class="nav-link"><span>Notificações</span></a>
     <a href="./perfil.html" class="nav-link"><span>Perfil</span></a>
     <img class="imagenzinha_da_logo" src="../assets/images/logo.png" alt="logo">
   </div>
 
-  <div class="main">
-    <h1 id="categoryTitle"></h1>
-    <a id="addFlashcardBtn" class="add-flashcard-btn">+ Novo Flashcard</a>
-    <div id="flashcardContainer"></div>
-
-    <div class="arrow left" id="prevBtn">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-    </div>
-    <div class="arrow right" id="nextBtn">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
-    </div>
-
-    <div class="scoreboard">
-      <div class="score-item">
-        <div class="score-circle correct">✔</div>
-        <span id="correctCount">0</span>
+  <main class="estudo-pagina">
+    <a class="voltar" href="./flashcards.html">← Seus flashcards</a>
+    <div class="estudo-cab">
+      <div>
+        <p class="disciplina-rotulo" id="disciplinaRotulo"></p>
+        <h1 id="categoryTitle"></h1>
+        <p class="sub" id="resumoMateria">Carregando…</p>
       </div>
-      <div class="score-item">
-        <div class="score-circle wrong">✖</div>
-        <span id="wrongCount">0</span>
-      </div>
+      <a id="addFlashcardBtn" class="add-flashcard-btn btn-acao">+ Novo flashcard</a>
     </div>
-  </div>
+
+    <!-- sessão de revisão -->
+    <section class="sessao" id="sessao" hidden aria-live="polite">
+      <div class="progresso">
+        <span id="progressoTexto"></span>
+        <div class="barra"><div class="barra-cheia" id="progressoBarra"></div></div>
+      </div>
+
+      <button class="cartao" id="cartao" type="button" aria-describedby="dicaTeclas">
+        <span class="cartao-lado" id="cartaoLado">Pergunta</span>
+        <span class="cartao-texto" id="cartaoFrente"></span>
+        <span class="cartao-resposta" id="cartaoVerso" hidden></span>
+      </button>
+
+      <div class="acoes" id="acaoVirar">
+        <button class="add-flashcard-btn btn-acao btn-grande" id="btnVirar" type="button">Mostrar resposta</button>
+      </div>
+
+      <div class="acoes notas" id="acaoNotas" hidden>
+        <button class="nota nota-errei" type="button" data-nota="errei"><strong>Errei</strong><small>volta agora</small></button>
+        <button class="nota nota-dificil" type="button" data-nota="dificil"><strong>Difícil</strong><small id="dicaDificil">amanhã</small></button>
+        <button class="nota nota-acertei" type="button" data-nota="acertei"><strong>Acertei</strong><small id="dicaAcertei"></small></button>
+      </div>
+
+      <p class="dica-teclas" id="dicaTeclas">Atalhos: <kbd>Espaço</kbd> vira o card · <kbd>1</kbd> errei · <kbd>2</kbd> difícil · <kbd>3</kbd> acertei</p>
+    </section>
+
+    <!-- fim da sessão / nada para hoje -->
+    <section class="fim" id="fim" hidden>
+      <h2 id="fimTitulo"></h2>
+      <p id="fimTexto"></p>
+      <div class="fim-numeros" id="fimNumeros" hidden>
+        <div><strong id="nAcertei">0</strong><span>acertei</span></div>
+        <div><strong id="nDificil">0</strong><span>difícil</span></div>
+        <div><strong id="nErrei">0</strong><span>errei</span></div>
+      </div>
+      <div class="acoes">
+        <button class="add-flashcard-btn btn-acao" id="btnRevisarTudo" type="button">Revisar todos mesmo assim</button>
+        <a class="btn-cancel btn-link" href="./flashcards.html">Voltar às matérias</a>
+      </div>
+    </section>
+
+    <!-- todos os cards -->
+    <details class="todos" id="todos">
+      <summary id="todosTitulo">Todos os flashcards</summary>
+      <ul id="listaCards"></ul>
+    </details>
+  </main>
 
   <div id="confirmBackdrop" class="confirm-backdrop" aria-hidden="true">
-    <div class="confirm-box" role="dialog" aria-modal="true">
-      <div class="confirm-title">Confirmar exclusão</div>
+    <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="confirm-title" id="confirmTitle">Confirmar exclusão</div>
       <div id="confirmText" class="confirm-text">Tem certeza?</div>
       <div class="confirm-actions">
-        <button id="confirmNo" class="btn-cancel">Cancelar</button>
-        <button id="confirmYes" class="btn-confirm">Excluir</button>
+        <button id="confirmNo" class="btn-cancel" type="button">Cancelar</button>
+        <button id="confirmYes" class="btn-confirm" type="button">Excluir</button>
       </div>
     </div>
   </div>
 
-  <script type="module" src="../js/categoria.js">
-  </script>
+  <script type="module" src="../js/categoria.js?v=2"></script>
 </body>
 </html>

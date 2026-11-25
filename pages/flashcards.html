@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MedVest+ - Flashcards</title>
+  <title>Flashcards · MedVest+</title>
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/flashcards.css">
-  <script type="module" src="../js/flashcards.js"></script>
   <link rel="icon" href="../assets/images/logo.png" />
-  <link rel="stylesheet" href="../css/tema.css?v=7">
+  <link rel="stylesheet" href="../css/tema.css?v=8">
+  <link rel="stylesheet" href="../css/estudo.css?v=3">
+  <script type="module" src="../js/flashcards.js?v=2"></script>
   <script src="../js/menu-ativo.js?v=2" defer></script>
 </head>
 
 <body>
-
   <div id="loading" class="loading hidden">
     <div class="spinner"></div>
   </div>
-  
+
   <div class="sidebar">
-    <h2><span class="logoo" style="color: #33ac49;">Med</span><span class="logoo">Vest</span><span class="logoo" style="color: red;">+</span></h2>
+    <h2><span class="logoo">Med</span><span class="logoo">Vest</span><span class="logoo">+</span></h2>
     <a href="../index.html" class="nav-link"><span>Início</span></a>
     <a href="./simulados.html" class="nav-link"><span>Simulados</span></a>
     <a href="./flashcards.html" class="nav-link"><span>Flashcards</span></a>
@@ -28,36 +27,33 @@
     <img class="imagenzinha_da_logo" src="../assets/images/logo.png" alt="logo">
   </div>
 
-  <div class="flashcards-page">
-    <h2 class="title">Seus Flashcards</h2>
-
-    <div class="search-bar">
-      <input type="text" placeholder="Pesquisar flashcards.">
+  <main class="estudo-pagina">
+    <div class="estudo-cab">
+      <div>
+        <h1>Seus flashcards</h1>
+        <p class="sub">Separe por matéria e revise o que está vencendo hoje.</p>
+      </div>
+      <a href="novacategoria.html" class="add-flashcard-btn btn-acao">+ Nova matéria</a>
     </div>
 
-    <a href="novacategoria.html" class="add-flashcard-btn">+ Nova Matéria</a>
-  </div>
+    <label class="sr-only" for="buscaMaterias">Buscar matéria</label>
+    <input id="buscaMaterias" class="busca" type="search" placeholder="Buscar matéria">
+
+    <p id="dicaInicio" class="dica" hidden>Você ainda não tem matérias. Crie a primeira em <strong>+ Nova matéria</strong>, adicione alguns flashcards e comece a revisar.</p>
+
+    <div id="listaMaterias"></div>
+  </main>
 
   <div id="confirmBackdrop" class="confirm-backdrop" aria-hidden="true">
-    <div class="confirm-box" role="dialog" aria-modal="true">
-      <div class="confirm-title">Confirmar exclusão</div>
+    <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="confirm-title" id="confirmTitle">Confirmar exclusão</div>
       <div id="confirmText" class="confirm-text">Tem certeza?</div>
       <div class="confirm-actions">
-        <button id="confirmNo" class="btn-cancel">Cancelar</button>
-        <button id="confirmYes" class="btn-confirm">Excluir</button>
+        <button id="confirmNo" class="btn-cancel" type="button">Cancelar</button>
+        <button id="confirmYes" class="btn-confirm" type="button">Excluir</button>
       </div>
     </div>
   </div>
-
-  <script>
-    if (!document.getElementById('confirmBackdrop')) {
-      const b = document.createElement('div');
-      b.id = 'confirmBackdrop';
-      b.className = 'confirm-backdrop';
-      b.innerHTML = `<div class="confirm-box"><div class="confirm-title">Confirmar</div><div id="confirmText" class="confirm-text"></div><div class="confirm-actions"><button id="confirmNo" class="btn-cancel">Cancelar</button><button id="confirmYes" class="btn-confirm">Excluir</button></div></div>`;
-      document.body.appendChild(b);
-    }
-  </script>
 
   <script src="../js/script.js?v=2"></script>
 </body>

@@ -46,7 +46,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const snapshot = await get(flashcardsRef);
       const data = snapshot.exists() ? snapshot.val() : {};
 
-      const count = Object.keys(data).length + 1;
+      // procura um id livre: "quantidade + 1" repetia o id de um card existente depois de uma exclusão
+      let count = Object.keys(data).length + 1;
+      while (data[`flashcard_${String(count).padStart(3, "0")}`]) count++;
       const idFlashcard = `flashcard_${String(count).padStart(3, "0")}`;
 
       await set(ref(
