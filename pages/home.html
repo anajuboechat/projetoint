@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MedVest+ · Rumo à Medicina</title>
+    <title>MedVest+ · Estude para Medicina</title>
     <meta name="description" content="Questões, simulados do ENEM e flashcards para quem vai prestar vestibular de Medicina. TCC de estudantes do Ifes.">
     <link rel="stylesheet" href="../css/css_home.css">
     <link rel="icon" href="../assets/images/logo.png" />
@@ -16,35 +16,23 @@
                 <span>MedVest<b>+</b></span>
             </a>
             <div class="topbar-actions">
-                <a class="link" href="./login.html">Entrar</a>
-                <a class="pill" href="./signin.html">Criar conta</a>
+                <a class="btn btn-outline" href="./login.html">Entrar</a>
+                <a class="btn btn-primary" href="./signin.html">Criar conta</a>
             </div>
         </header>
 
         <div class="hero">
             <div class="hero-text">
-                <h1>Rumo à Medicina</h1>
-                <p class="lead">Questões, simulados do ENEM e flashcards num lugar só. Teste com a questão de exemplo, sem cadastro.</p>
+                <h1>Seu caminho até a aprovação em Medicina começa aqui</h1>
+                <p class="lead">Simulados do ENEM, questões por matéria e flashcards para revisar no seu ritmo. De graça.</p>
                 <div class="hero-cta">
-                    <a class="pill pill-lg" href="./signin.html">Começar grátis</a>
-                    <a class="link link-lg" href="./login.html">Já tenho conta →</a>
+                    <a class="btn btn-primary btn-lg" href="./signin.html">Criar conta grátis</a>
+                    <a class="btn btn-outline btn-lg" href="#experimente">Testar uma questão</a>
                 </div>
             </div>
-
-            <form class="questao" id="questao" aria-labelledby="q-enunciado">
-                <span class="chip">Biologia · questão de exemplo</span>
-                <p class="questao-enunciado" id="q-enunciado">Em uma célula animal, qual organela é responsável pela respiração celular aeróbica, processo que produz a maior parte do ATP?</p>
-                <fieldset>
-                    <legend class="sr-only">Alternativas</legend>
-                    <label><input type="radio" name="alt" value="a"><span class="letra">A</span> Ribossomo</label>
-                    <label><input type="radio" name="alt" value="b"><span class="letra">B</span> Complexo de Golgi</label>
-                    <label><input type="radio" name="alt" value="c"><span class="letra">C</span> Mitocôndria</label>
-                    <label><input type="radio" name="alt" value="d"><span class="letra">D</span> Lisossomo</label>
-                    <label><input type="radio" name="alt" value="e"><span class="letra">E</span> Retículo endoplasmático liso</label>
-                </fieldset>
-                <button class="pill pill-block" type="submit">Responder</button>
-                <p class="questao-resultado" id="q-resultado" role="status" aria-live="polite"></p>
-            </form>
+            <div class="hero-img">
+                <img src="../assets/images/celular.png" alt="Telas do MedVest+: escolha de matéria e resultado de um simulado">
+            </div>
         </div>
     </section>
 
@@ -55,21 +43,36 @@
             <div class="materia"><img src="../assets/images/fisica-removebg-preview.png" alt=""><p><strong>Física</strong><span>Pratique os assuntos que você mais erra</span></p></div>
         </section>
 
-        <section class="app">
-            <img class="celular" src="../assets/images/celular.png" alt="Telas do MedVest+: escolha de matéria e resultado de um simulado">
-            <div class="app-texto">
-                <h2>O que você encontra lá dentro</h2>
-                <dl>
-                    <dt>Simulados</dt>
-                    <dd>Questões no estilo do vestibular. No fim você vê quantas acertou, e o resultado fica salvo.</dd>
-                    <dt>Flashcards</dt>
-                    <dd>Monte categorias do seu jeito e revise os conceitos que não querem entrar.</dd>
-                    <dt>Resultados</dt>
-                    <dd>Todos os seus simulados num lugar só, para acompanhar a evolução.</dd>
-                    <dt>Notificações</dt>
-                    <dd>Avisos dentro da plataforma para você não perder o ritmo.</dd>
-                </dl>
-                <a class="pill" href="./signin.html">Criar conta grátis</a>
+        <section class="experimente" id="experimente">
+            <div class="experimente-texto">
+                <h2>Experimente uma questão</h2>
+                <p>É assim que funciona lá dentro: você responde, vê se acertou e entende o porquê. Esta é uma questão de exemplo, sem precisar de conta.</p>
+            </div>
+            <form class="questao" id="questao" aria-labelledby="q-enunciado">
+                <span class="chip">Biologia · exemplo</span>
+                <p class="questao-enunciado" id="q-enunciado">Em uma célula animal, qual organela é responsável pela respiração celular aeróbica, processo que produz a maior parte do ATP?</p>
+                <fieldset>
+                    <legend class="sr-only">Alternativas</legend>
+                    <label><input type="radio" name="alt" value="a"><span class="letra">A</span> Ribossomo</label>
+                    <label><input type="radio" name="alt" value="b"><span class="letra">B</span> Complexo de Golgi</label>
+                    <label><input type="radio" name="alt" value="c"><span class="letra">C</span> Mitocôndria</label>
+                    <label><input type="radio" name="alt" value="d"><span class="letra">D</span> Lisossomo</label>
+                    <label><input type="radio" name="alt" value="e"><span class="letra">E</span> Retículo endoplasmático liso</label>
+                </fieldset>
+                <div class="questao-rodape">
+                    <button class="btn btn-primary" type="submit">Responder</button>
+                    <p class="questao-resultado" id="q-resultado" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+
+        <section class="recursos">
+            <h2>O que você encontra lá dentro</h2>
+            <div class="recursos-lista">
+                <article><h3>Simulados</h3><p>Questões no estilo do vestibular. No fim você vê quantas acertou, e o resultado fica salvo.</p></article>
+                <article><h3>Flashcards</h3><p>Monte categorias do seu jeito e revise os conceitos que não querem entrar.</p></article>
+                <article><h3>Resultados</h3><p>Todos os seus simulados num lugar só, para acompanhar a evolução.</p></article>
+                <article><h3>Notificações</h3><p>Avisos dentro da plataforma para você não perder o ritmo.</p></article>
             </div>
         </section>
 
@@ -86,9 +89,11 @@
 
     <footer class="footer">
         <div class="footer-inner">
-            <a class="brand brand-footer" href="./home.html"><img src="../assets/images/logo.png" alt=""><span>MedVest<b>+</b></span></a>
-            <p>Trabalho de conclusão de quatro estudantes do curso Técnico em Informática para Internet do Ifes: Ana Júlia Boechat, João Rodolfo Berger Andrade, Pedro Henrique Neumann Rezende e Wendell Lima Silva.</p>
-            <p><a href="./signin.html">Criar conta</a> · <a href="./login.html">Entrar</a></p>
+            <div>
+                <a class="brand brand-footer" href="./home.html"><img src="../assets/images/logo.png" alt=""><span>MedVest<b>+</b></span></a>
+                <p>Trabalho de conclusão de quatro estudantes do curso Técnico em Informática para Internet do Ifes: Ana Júlia Boechat, João Rodolfo Berger Andrade, Pedro Henrique Neumann Rezende e Wendell Lima Silva.</p>
+            </div>
+            <a class="btn btn-light" href="./signin.html">Criar conta grátis</a>
         </div>
     </footer>
 
