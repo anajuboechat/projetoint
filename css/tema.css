@@ -116,3 +116,44 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--t-verde-claro);
 .main input:disabled, .input-field input:disabled { background-color: #f7f5f0 !important; color: var(--t-texto-suave) !important; }
 .notification-card { border: 1px solid var(--t-linha) !important; background-color: var(--t-branco) !important; border-radius: 12px !important; box-shadow: var(--t-sombra) !important; }
 .main-content, .main { background-color: transparent !important; }
+
+/* ===== barra no topo no lugar da lateral (teste) ===== */
+body { flex-direction: column !important; }
+.sidebar {
+    width: 100% !important;
+    height: 64px !important;
+    flex: none;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 4px;
+    padding: 0 clamp(16px, 4vw, 40px) !important;
+    background-color: var(--t-creme) !important;
+    border-bottom: 1px solid var(--t-linha);
+    overflow-x: auto;
+}
+.sidebar h2 { margin: 0 auto 0 0 !important; white-space: nowrap; }
+.sidebar .logoo { color: var(--t-verde-titulo) !important; font-size: 1.4rem !important; }
+.sidebar .logoo:last-child { color: var(--t-vermelho) !important; }
+.sidebar a {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 7px 16px !important;
+    color: var(--t-texto-suave) !important;
+    white-space: nowrap;
+}
+.sidebar a span { font-size: 15px !important; }
+.sidebar a:hover { color: var(--t-verde-titulo) !important; background: rgba(47, 74, 38, .07) !important; }
+.sidebar a.ativo { color: var(--t-verde-casa) !important; background: var(--t-verde-claro) !important; }
+.sidebar img { display: none !important; }
+.main, .main-content { max-height: calc(100vh - 64px) !important; width: 100%; }
+@media (max-width: 640px) {
+    .sidebar { padding: 0 12px !important; }
+    .sidebar .logoo { font-size: 1.15rem !important; }
+    .sidebar a { padding: 6px 10px !important; }
+    .sidebar a span { font-size: 14px !important; }
+}
+.layout { flex-direction: column !important; }
+.layout > :not(.sidebar) { flex: 1; min-height: 0; overflow-y: auto; width: 100%; }
+#section-main { width: 100% !important; height: auto !important; background: transparent !important; }
+.main-content { height: 100% !important; }
