@@ -3,36 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MedVest+ · Estude para Medicina</title>
-    <meta name="description" content="Questões, simulados e flashcards para quem vai prestar vestibular de Medicina. TCC de estudantes do Ifes.">
+    <title>MedVest+ · Rumo à Medicina</title>
+    <meta name="description" content="Questões, simulados do ENEM e flashcards para quem vai prestar vestibular de Medicina. TCC de estudantes do Ifes.">
     <link rel="stylesheet" href="../css/css_home.css">
     <link rel="icon" href="../assets/images/logo.png" />
 </head>
 <body>
-    <header class="topbar">
-        <a class="brand" href="./home.html">
-            <img src="../assets/images/logo.png" alt="">
-            <span>MedVest<b>+</b></span>
-        </a>
-        <div class="topbar-actions">
-            <a class="link" href="./login.html">Entrar</a>
-            <a class="btn btn-primary" href="./signin.html">Criar conta</a>
-        </div>
-    </header>
+    <section class="hero-band">
+        <header class="topbar">
+            <a class="brand" href="./home.html">
+                <img src="../assets/images/logo.png" alt="">
+                <span>MedVest<b>+</b></span>
+            </a>
+            <div class="topbar-actions">
+                <a class="link" href="./login.html">Entrar</a>
+                <a class="pill" href="./signin.html">Criar conta</a>
+            </div>
+        </header>
 
-    <main>
-        <section class="hero">
+        <div class="hero">
             <div class="hero-text">
-                <h1>Questões, simulados e flashcards para o vestibular de Medicina.</h1>
-                <p class="lead">Treine por matéria, faça simulados do ENEM e revise com flashcards que você mesmo monta. De graça.</p>
+                <h1>Rumo à Medicina</h1>
+                <p class="lead">Questões, simulados do ENEM e flashcards num lugar só. Teste com a questão de exemplo, sem cadastro.</p>
                 <div class="hero-cta">
-                    <a class="btn btn-primary btn-lg" href="./signin.html">Criar conta grátis</a>
+                    <a class="pill pill-lg" href="./signin.html">Começar grátis</a>
                     <a class="link link-lg" href="./login.html">Já tenho conta →</a>
                 </div>
             </div>
 
             <form class="questao" id="questao" aria-labelledby="q-enunciado">
-                <p class="questao-meta">Biologia · <span>questão de exemplo</span></p>
+                <span class="chip">Biologia · questão de exemplo</span>
                 <p class="questao-enunciado" id="q-enunciado">Em uma célula animal, qual organela é responsável pela respiração celular aeróbica, processo que produz a maior parte do ATP?</p>
                 <fieldset>
                     <legend class="sr-only">Alternativas</legend>
@@ -42,29 +42,17 @@
                     <label><input type="radio" name="alt" value="d"><span class="letra">D</span> Lisossomo</label>
                     <label><input type="radio" name="alt" value="e"><span class="letra">E</span> Retículo endoplasmático liso</label>
                 </fieldset>
-                <div class="questao-rodape">
-                    <button class="btn btn-primary" type="submit">Responder</button>
-                    <p class="questao-resultado" id="q-resultado" role="status" aria-live="polite"></p>
-                </div>
+                <button class="pill pill-block" type="submit">Responder</button>
+                <p class="questao-resultado" id="q-resultado" role="status" aria-live="polite"></p>
             </form>
-        </section>
+        </div>
+    </section>
 
-        <section class="materias" aria-labelledby="materias-titulo">
-            <h2 id="materias-titulo">Química, Biologia e Física, separadas por assunto</h2>
-            <div class="materias-lista">
-                <figure>
-                    <img src="../assets/images/quimica-removebg-preview.png" alt="">
-                    <figcaption><strong>Química</strong>Questões e conteúdo de apoio por assunto.</figcaption>
-                </figure>
-                <figure>
-                    <img src="../assets/images/biologia-removebg-preview.png" alt="">
-                    <figcaption><strong>Biologia</strong>Questões no estilo das provas, com conteúdo para revisar.</figcaption>
-                </figure>
-                <figure>
-                    <img src="../assets/images/fisica-removebg-preview.png" alt="">
-                    <figcaption><strong>Física</strong>Pratique os assuntos que você mais erra.</figcaption>
-                </figure>
-            </div>
+    <main>
+        <section class="materias" aria-label="Matérias">
+            <div class="materia"><img src="../assets/images/quimica-removebg-preview.png" alt=""><p><strong>Química</strong><span>Questões e conteúdo de apoio por assunto</span></p></div>
+            <div class="materia"><img src="../assets/images/biologia-removebg-preview.png" alt=""><p><strong>Biologia</strong><span>Questões no estilo das provas</span></p></div>
+            <div class="materia"><img src="../assets/images/fisica-removebg-preview.png" alt=""><p><strong>Física</strong><span>Pratique os assuntos que você mais erra</span></p></div>
         </section>
 
         <section class="app">
@@ -81,6 +69,7 @@
                     <dt>Notificações</dt>
                     <dd>Avisos dentro da plataforma para você não perder o ritmo.</dd>
                 </dl>
+                <a class="pill" href="./signin.html">Criar conta grátis</a>
             </div>
         </section>
 
@@ -96,8 +85,11 @@
     </main>
 
     <footer class="footer">
-        <p><strong>MedVest+</strong> é o trabalho de conclusão de quatro estudantes do curso Técnico em Informática para Internet do Ifes: Ana Júlia Boechat, João Rodolfo Berger Andrade, Pedro Henrique Neumann Rezende e Wendell Lima Silva.</p>
-        <p><a href="./signin.html">Criar conta</a> · <a href="./login.html">Entrar</a></p>
+        <div class="footer-inner">
+            <a class="brand brand-footer" href="./home.html"><img src="../assets/images/logo.png" alt=""><span>MedVest<b>+</b></span></a>
+            <p>Trabalho de conclusão de quatro estudantes do curso Técnico em Informática para Internet do Ifes: Ana Júlia Boechat, João Rodolfo Berger Andrade, Pedro Henrique Neumann Rezende e Wendell Lima Silva.</p>
+            <p><a href="./signin.html">Criar conta</a> · <a href="./login.html">Entrar</a></p>
+        </div>
     </footer>
 
     <script>
@@ -107,10 +99,9 @@
         form.addEventListener("submit", (e) => {
             e.preventDefault();
             const marcada = form.querySelector("input[name=alt]:checked");
-            if (!marcada) { resultado.textContent = "Escolha uma alternativa."; resultado.className = "questao-resultado"; return; }
             form.querySelectorAll("label").forEach(l => l.classList.remove("certa", "errada"));
-            const certa = form.querySelector("input[value=c]").closest("label");
-            certa.classList.add("certa");
+            if (!marcada) { resultado.textContent = "Escolha uma alternativa."; resultado.className = "questao-resultado"; return; }
+            form.querySelector("input[value=c]").closest("label").classList.add("certa");
             if (marcada.value === "c") {
                 resultado.textContent = "Isso! A mitocôndria faz a respiração aeróbica e produz a maior parte do ATP da célula.";
                 resultado.className = "questao-resultado ok";
