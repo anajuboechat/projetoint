@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MedVest+ · Estude para Medicina</title>
-    <meta name="description" content="Simulados, questões por matéria e flashcards para quem vai prestar vestibular de Medicina.">
+    <meta name="description" content="Questões, simulados e flashcards para quem vai prestar vestibular de Medicina. TCC de estudantes do Ifes.">
     <link rel="stylesheet" href="../css/css_home.css">
     <link rel="icon" href="../assets/images/logo.png" />
 </head>
@@ -14,12 +14,8 @@
             <img src="../assets/images/logo.png" alt="">
             <span>MedVest<b>+</b></span>
         </a>
-        <nav class="topbar-links">
-            <a href="#recursos">Recursos</a>
-            <a href="#como-funciona">Como funciona</a>
-        </nav>
         <div class="topbar-actions">
-            <a class="btn btn-ghost" href="./login.html">Entrar</a>
+            <a class="link" href="./login.html">Entrar</a>
             <a class="btn btn-primary" href="./signin.html">Criar conta</a>
         </div>
     </header>
@@ -27,83 +23,103 @@
     <main>
         <section class="hero">
             <div class="hero-text">
-                <span class="eyebrow">Para quem vai prestar Medicina</span>
-                <h1>Sua rotina de estudos para o vestibular, <em>organizada em um só lugar</em>.</h1>
-                <p class="lead">Simulados, questões por matéria e flashcards feitos para quem quer passar em Medicina, com o seu desempenho sempre à vista.</p>
+                <h1>Questões, simulados e flashcards para o vestibular de Medicina.</h1>
+                <p class="lead">Treine por matéria, faça simulados do ENEM e revise com flashcards que você mesmo monta. De graça.</p>
                 <div class="hero-cta">
-                    <a class="btn btn-primary btn-lg" href="./signin.html">Começar agora, é grátis</a>
-                    <a class="btn btn-ghost btn-lg" href="./login.html">Já tenho conta</a>
+                    <a class="btn btn-primary btn-lg" href="./signin.html">Criar conta grátis</a>
+                    <a class="link link-lg" href="./login.html">Já tenho conta →</a>
                 </div>
-                <ul class="hero-tags" aria-label="Matérias">
-                    <li>Química</li>
-                    <li>Biologia</li>
-                    <li>Física</li>
-                </ul>
             </div>
-            <div class="hero-visual">
-                <div class="blob" aria-hidden="true"></div>
-                <img class="celular" src="../assets/images/celular.png" alt="Telas do aplicativo MedVest+ com matérias e resultado de simulado">
+
+            <form class="questao" id="questao" aria-labelledby="q-enunciado">
+                <p class="questao-meta">Biologia · <span>questão de exemplo</span></p>
+                <p class="questao-enunciado" id="q-enunciado">Em uma célula animal, qual organela é responsável pela respiração celular aeróbica, processo que produz a maior parte do ATP?</p>
+                <fieldset>
+                    <legend class="sr-only">Alternativas</legend>
+                    <label><input type="radio" name="alt" value="a"><span class="letra">A</span> Ribossomo</label>
+                    <label><input type="radio" name="alt" value="b"><span class="letra">B</span> Complexo de Golgi</label>
+                    <label><input type="radio" name="alt" value="c"><span class="letra">C</span> Mitocôndria</label>
+                    <label><input type="radio" name="alt" value="d"><span class="letra">D</span> Lisossomo</label>
+                    <label><input type="radio" name="alt" value="e"><span class="letra">E</span> Retículo endoplasmático liso</label>
+                </fieldset>
+                <div class="questao-rodape">
+                    <button class="btn btn-primary" type="submit">Responder</button>
+                    <p class="questao-resultado" id="q-resultado" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+
+        <section class="materias" aria-labelledby="materias-titulo">
+            <h2 id="materias-titulo">Química, Biologia e Física, separadas por assunto</h2>
+            <div class="materias-lista">
+                <figure>
+                    <img src="../assets/images/quimica-removebg-preview.png" alt="">
+                    <figcaption><strong>Química</strong>Questões e conteúdo de apoio por assunto.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/images/biologia-removebg-preview.png" alt="">
+                    <figcaption><strong>Biologia</strong>Questões no estilo das provas, com conteúdo para revisar.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/images/fisica-removebg-preview.png" alt="">
+                    <figcaption><strong>Física</strong>Pratique os assuntos que você mais erra.</figcaption>
+                </figure>
             </div>
         </section>
 
-        <section class="features" id="recursos">
-            <div class="section-head">
-                <span class="eyebrow">Recursos</span>
-                <h2>Tudo o que você precisa para praticar</h2>
-            </div>
-            <div class="features-grid">
-                <article class="card">
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
-                    </div>
-                    <h3>Simulados</h3>
-                    <p>Treine com questões no estilo da prova e veja quantas você acertou assim que terminar.</p>
-                </article>
-                <article class="card">
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                    </div>
-                    <h3>Questões por matéria</h3>
-                    <p>Química, Biologia e Física com conteúdo de apoio, para estudar o que está mais fraco.</p>
-                </article>
-                <article class="card">
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>
-                    </div>
-                    <h3>Flashcards</h3>
-                    <p>Crie suas próprias categorias e revise os conceitos que mais caem, no seu ritmo.</p>
-                </article>
-                <article class="card">
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
-                    </div>
-                    <h3>Seu desempenho</h3>
-                    <p>Todos os seus simulados ficam salvos, com os acertos de cada um, para você ver sua evolução.</p>
-                </article>
+        <section class="app">
+            <img class="celular" src="../assets/images/celular.png" alt="Telas do MedVest+: escolha de matéria e resultado de um simulado">
+            <div class="app-texto">
+                <h2>O que você encontra lá dentro</h2>
+                <dl>
+                    <dt>Simulados</dt>
+                    <dd>Questões no estilo do vestibular. No fim você vê quantas acertou, e o resultado fica salvo.</dd>
+                    <dt>Flashcards</dt>
+                    <dd>Monte categorias do seu jeito e revise os conceitos que não querem entrar.</dd>
+                    <dt>Resultados</dt>
+                    <dd>Todos os seus simulados num lugar só, para acompanhar a evolução.</dd>
+                    <dt>Notificações</dt>
+                    <dd>Avisos dentro da plataforma para você não perder o ritmo.</dd>
+                </dl>
             </div>
         </section>
 
-        <section class="steps" id="como-funciona">
-            <div class="section-head">
-                <span class="eyebrow">Como funciona</span>
-                <h2>Comece em três passos</h2>
-            </div>
-            <ol class="steps-list">
-                <li><span class="num">1</span><h3>Crie sua conta</h3><p>Com e-mail ou com a sua conta Google.</p></li>
-                <li><span class="num">2</span><h3>Escolha seu vestibular</h3><p>ENEM disponível agora. UNICAMP, FUVEST e UERJ em breve.</p></li>
-                <li><span class="num">3</span><h3>Pratique e acompanhe</h3><p>Faça simulados, revise com flashcards e veja sua evolução.</p></li>
-            </ol>
-        </section>
-
-        <section class="cta">
-            <h2>Pronto para começar?</h2>
-            <p>Crie sua conta e faça seu primeiro simulado hoje.</p>
-            <a class="btn btn-light btn-lg" href="./signin.html">Criar conta grátis</a>
+        <section class="vestibulares" aria-labelledby="vest-titulo">
+            <h2 id="vest-titulo">Vestibulares</h2>
+            <ul>
+                <li class="disponivel"><img src="../assets/images/enem.png" alt="ENEM"><span>Disponível</span></li>
+                <li><img src="../assets/images/unicamp.png" alt="UNICAMP"><span>Em breve</span></li>
+                <li><img src="../assets/images/fuvest.png" alt="FUVEST"><span>Em breve</span></li>
+                <li><img src="../assets/images/uerj.png" alt="UERJ"><span>Em breve</span></li>
+            </ul>
         </section>
     </main>
 
     <footer class="footer">
-        <span>MedVest+ · Projeto de conclusão do curso Técnico em Informática para Internet · Ifes</span>
+        <p><strong>MedVest+</strong> é o trabalho de conclusão de quatro estudantes do curso Técnico em Informática para Internet do Ifes: Ana Júlia Boechat, João Rodolfo Berger Andrade, Pedro Henrique Neumann Rezende e Wendell Lima Silva.</p>
+        <p><a href="./signin.html">Criar conta</a> · <a href="./login.html">Entrar</a></p>
     </footer>
+
+    <script>
+        // questão de exemplo: a correta é a C
+        const form = document.getElementById("questao");
+        const resultado = document.getElementById("q-resultado");
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const marcada = form.querySelector("input[name=alt]:checked");
+            if (!marcada) { resultado.textContent = "Escolha uma alternativa."; resultado.className = "questao-resultado"; return; }
+            form.querySelectorAll("label").forEach(l => l.classList.remove("certa", "errada"));
+            const certa = form.querySelector("input[value=c]").closest("label");
+            certa.classList.add("certa");
+            if (marcada.value === "c") {
+                resultado.textContent = "Isso! A mitocôndria faz a respiração aeróbica e produz a maior parte do ATP da célula.";
+                resultado.className = "questao-resultado ok";
+            } else {
+                marcada.closest("label").classList.add("errada");
+                resultado.textContent = "Quase. A resposta é a mitocôndria: é nela que acontece a respiração aeróbica.";
+                resultado.className = "questao-resultado erro";
+            }
+        });
+    </script>
 </body>
 </html>
