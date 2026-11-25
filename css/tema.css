@@ -180,3 +180,4 @@ body { flex-direction: column !important; }
 .clear-button { position: static !important; height: auto !important; padding: 12px 24px !important; margin-top: 24px !important; width: auto !important; align-self: center; background-color: var(--t-branco) !important; color: var(--t-vermelho) !important; border: 1.5px solid #f0c9c6 !important; }
 .clear-button:hover { background-color: #fbeceb !important; }
 .empty-message { color: var(--t-texto-suave); }
+.card:not(:has(img)) { justify-content: center !important; text-align: center; }
