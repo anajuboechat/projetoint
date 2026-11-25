@@ -1,9 +1,9 @@
 // raiz do site: "../" quando a pagina esta em pages/, "./" no index
 const BASE = window.location.pathname.includes("/pages/") ? "../" : "./";
-let isLoggedIn = sessionStorage.getItem("isLoggedIn");
+let isLoggedIn = localStorage.getItem("isLoggedIn");
 
 if (isLoggedIn === null) {
-  sessionStorage.setItem("isLoggedIn", "false");
+  localStorage.setItem("isLoggedIn", "false");
   isLoggedIn = false;
 } else {
   isLoggedIn = (isLoggedIn === "true");

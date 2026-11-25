@@ -1,0 +1,118 @@
+/* Tema MedVest+ para as telas internas: carregado por último, só sobrescreve cor, fonte, botão e campo */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap');
+
+:root {
+    --t-creme: #f2f0eb;
+    --t-branco: #ffffff;
+    --t-verde: #3d6a2f;
+    --t-verde-hover: #31571f;
+    --t-verde-titulo: #2f4a26;
+    --t-verde-casa: #22351c;
+    --t-verde-claro: #dcebc8;
+    --t-texto: rgba(0, 0, 0, .87);
+    --t-texto-suave: rgba(0, 0, 0, .6);
+    --t-linha: #e2ded5;
+    --t-vermelho: #c9302c;
+    --t-sombra: 0 1px 3px rgba(0, 0, 0, .06), 0 6px 18px rgba(0, 0, 0, .06);
+}
+
+body {
+    background-color: var(--t-creme) !important;
+    font-family: 'Nunito Sans', system-ui, sans-serif !important;
+    color: var(--t-texto);
+}
+
+h1, h2, h3, .title, .title h1, .profile-title {
+    font-family: 'Montserrat', system-ui, sans-serif !important;
+    color: var(--t-verde-titulo);
+    letter-spacing: -.01em;
+}
+
+/* barra lateral */
+.sidebar {
+    background-color: var(--t-verde-casa) !important;
+    box-shadow: none !important;
+}
+.sidebar h2 { margin: 0 0 16px; }
+.sidebar .logoo { color: #fff !important; font-family: 'Montserrat', sans-serif; font-weight: 800; }
+.sidebar .logoo:last-child { color: #ff6b5e !important; }
+.sidebar a {
+    color: rgba(255, 255, 255, .72) !important;
+    font-weight: 700;
+    margin: 4px 0 !important;
+    padding: 8px 18px;
+    border-radius: 50px;
+    width: 100%;
+    text-align: center;
+    transition: background-color .15s, color .15s;
+}
+.sidebar a span { font-size: 1.05rem; }
+.sidebar a:hover { color: #fff !important; background: rgba(255, 255, 255, .08); }
+.sidebar a.ativo { color: var(--t-verde-casa) !important; background: var(--t-verde-claro) !important; }
+.sidebar img {
+    background: var(--t-creme);
+    border-radius: 50%;
+    padding: 12px !important;
+    width: 96px;
+    min-width: 0 !important;
+    max-width: 96px !important;
+}
+
+/* cartões */
+.card, .mat, .flashcard, .resultado-card, .notification, .notificacao {
+    border-radius: 12px !important;
+    box-shadow: var(--t-sombra) !important;
+}
+.card, .mat { background-color: var(--t-branco) !important; border: 1px solid var(--t-linha); }
+.card:hover, .mat:hover { background-color: var(--t-branco) !important; border-color: var(--t-verde); color: inherit; }
+.card:hover span, .mat:hover span { color: var(--t-verde-titulo) !important; }
+
+/* botões principais */
+.save-button, .savebutton2, .add-flashcard-btn, .clear-button, .botao-resultados, .btn-confirm,
+.main button[type="submit"], .btn-primary {
+    background-color: var(--t-verde) !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-radius: 50px !important;
+    font-family: 'Nunito Sans', system-ui, sans-serif !important;
+    font-weight: 800 !important;
+    cursor: pointer;
+    transition: background-color .15s, transform .1s;
+}
+.save-button:hover, .savebutton2:hover, .add-flashcard-btn:hover, .clear-button:hover, .botao-resultados:hover,
+.main button[type="submit"]:hover, .btn-primary:hover { background-color: var(--t-verde-hover) !important; }
+.save-button:active, .savebutton2:active, .add-flashcard-btn:active, .clear-button:active, .botao-resultados:active,
+.btn-confirm:active, .btn-cancel:active, .main button[type="submit"]:active { transform: scale(.96); }
+#logoutBtn, .btn-confirm { background-color: var(--t-vermelho) !important; }
+.btn-cancel {
+    background: var(--t-branco) !important;
+    color: var(--t-verde-titulo) !important;
+    border: 1.5px solid var(--t-verde-titulo) !important;
+    border-radius: 50px !important;
+    font-weight: 800 !important;
+}
+
+/* campos */
+.main input[type="text"], .main input[type="email"], .main input[type="search"], .main input:not([type]),
+.main textarea, .main select, .search-bar input, .input-field input, .input-field textarea, .input-field select {
+    border: 1.5px solid var(--t-linha) !important;
+    border-radius: 12px !important;
+    background-color: var(--t-branco) !important;
+    font-family: 'Nunito Sans', system-ui, sans-serif !important;
+}
+.main input:focus, .main textarea:focus, .main select:focus {
+    outline: none !important;
+    border-color: var(--t-verde) !important;
+    box-shadow: 0 0 0 3px var(--t-verde-claro) !important;
+}
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--t-verde-claro); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar a, .save-button, .savebutton2, .add-flashcard-btn, .clear-button, .botao-resultados { transition: none; }
+}
+
+/* acabamentos */
+.main input:disabled, .input-field input:disabled { background-color: #f7f5f0 !important; color: var(--t-texto-suave) !important; }
+.notification-card { border: 1px solid var(--t-linha) !important; background-color: var(--t-branco) !important; border-radius: 12px !important; box-shadow: var(--t-sombra) !important; }
+.main-content, .main { background-color: transparent !important; }

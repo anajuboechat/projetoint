@@ -41,7 +41,7 @@ submit.addEventListener("click", async (event) => {
       ultimoLogin: new Date().toISOString()
     });
 
-    sessionStorage.setItem("isLoggedIn", "true");
+    localStorage.setItem("isLoggedIn", "true");
 
     const success = document.getElementById("password-error");
     success.className = "success-message";
@@ -88,7 +88,7 @@ if (googleBtn) {
       passwordError.style.color = "green";
       passwordError.textContent = "Login com Google realizado com sucesso!";
 
-      sessionStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("isLoggedIn", "true");
 
       setTimeout(() => {
         window.location.href = "../index.html";

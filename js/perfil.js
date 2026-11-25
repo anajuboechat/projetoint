@@ -138,7 +138,7 @@ saveAllBtn.addEventListener("click", async () => {
 
 logoutBtn.addEventListener("click", async () => {
   await signOut(auth);
-  sessionStorage.setItem("isLoggedIn", "false");
+  localStorage.setItem("isLoggedIn", "false");
   sessionStorage.removeItem("visited");
   window.location.href = "./login.html";
 });

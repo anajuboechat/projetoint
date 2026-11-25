@@ -51,7 +51,7 @@ if (googleBtn) {
       globalMsg.style.color = "green";
       globalMsg.textContent = "Login com Google realizado com sucesso!";
 
-      sessionStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("isLoggedIn", "true");
 
       setTimeout(() => {
         window.location.href = "../index.html";
@@ -113,7 +113,7 @@ submit.addEventListener("click", async (event) => {
     globalMsg.style.color = "green";
     globalMsg.textContent = "Usuário cadastrado com sucesso!";
 
-    sessionStorage.setItem("isLoggedIn", "true");
+    localStorage.setItem("isLoggedIn", "true");
 
     setTimeout(() => {
       window.location.href = "./preferencia_usuario.html";
