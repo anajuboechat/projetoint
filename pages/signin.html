@@ -1,58 +1,66 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MedVest+ - Cadastro</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <title>Criar conta · MedVest+</title>
   <link rel="stylesheet" href="../css/auth.css" />
   <script type="module" src="../js/global.js" defer></script>
   <link rel="icon" href="../assets/images/logo.png" />
 </head>
+<body>
+  <div class="auth-layout">
+    <main class="auth-main">
+      <a class="brand" href="./home.html"><img src="../assets/images/logo.png" alt=""><span>MedVest<b>+</b></span></a>
 
-<body class="auth-page">
-  <div class="auth-container">
-    <img src="../assets/images/logo.png" alt="Logo MedVest+" class="logo">
-    <h1 class="app-name">MedVest+</h1>
-    <h2 class="auth-title">Crie uma conta</h2>
-    <p class="auth-subtitle">Preencha os dados abaixo:</p>
+      <div class="auth-container">
+        <h1>Crie sua conta</h1>
+        <p class="auth-subtitle">É grátis e leva menos de um minuto.</p>
 
-    <form>
+        <button id="googleBtn" class="btn-google" type="button">
+          <img src="../assets/images/google.png" alt="">
+          Cadastrar com Google
+        </button>
 
-      <input type="text" id="username" required placeholder="Nome de usuário" />
-      <p id="username-error" class="error-message"></p>
+        <div class="divider"><span>ou com e-mail</span></div>
 
-      <input type="email" id="email" required placeholder="E-mail" />
-      <p id="email-error" class="error-message"></p>
+        <form>
+          <label for="username">Nome de usuário</label>
+          <input type="text" id="username" autocomplete="username" placeholder="Como quer ser chamado" required />
+          <p id="username-error" class="error-message" aria-live="polite"></p>
 
-      <input type="password" id="password" required placeholder="Senha" />
-      <p id="password-error" class="error-message"></p>
+          <label for="email">E-mail</label>
+          <input type="email" id="email" autocomplete="email" placeholder="voce@email.com" required />
+          <p id="email-error" class="error-message" aria-live="polite"></p>
 
-      <input type="password" id="confirm-password" required placeholder="Confirmar Senha" />
-      <p id="confirm-error" class="error-message"></p>
+          <label for="password">Senha</label>
+          <input type="password" id="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" required />
+          <p id="password-error" class="error-message" aria-live="polite"></p>
 
-      <p id="global-message" class="error-message"></p>
+          <label for="confirm-password">Confirmar senha</label>
+          <input type="password" id="confirm-password" autocomplete="new-password" placeholder="Repita a senha" required />
+          <p id="confirm-error" class="error-message" aria-live="polite"></p>
 
-      <button type="submit" id="submit" class="btn-primary">Continue</button>
+          <p id="global-message" class="error-message global" aria-live="polite"></p>
 
-    </form>
+          <button type="submit" id="submit" class="btn-primary">Criar conta</button>
+        </form>
 
-    <div class="divider"><span>ou</span></div>
+        <p class="redirect">Já tem conta? <a href="./login.html">Entrar</a></p>
+        <p class="terms">Ao criar a conta, você concorda com os Termos de Serviço e a Política de Privacidade.</p>
+      </div>
+    </main>
 
-    <button id="googleBtn" class="btn-google">
-      <img src="../assets/images/google.png" alt="Google">
-      Continue com Google
-    </button>
-
-    <p class="terms">
-      Ao clicar “continue”, você concorda com nossos 
-      <a href="#">Termos de Serviço</a> e com nossa 
-      <a href="#">Política de Privacidade</a>
-    </p>
-
-    <p class="redirect">
-      Já tem uma conta? <a href="../pages/login.html">Entrar</a>
-    </p>
+    <aside class="auth-side" aria-hidden="true">
+      <div class="auth-side-inner">
+        <ul class="auth-side-list">
+          <li><img src="../assets/images/quimica-removebg-preview.png" alt=""><span>Química</span></li>
+          <li><img src="../assets/images/biologia-removebg-preview.png" alt=""><span>Biologia</span></li>
+          <li><img src="../assets/images/fisica-removebg-preview.png" alt=""><span>Física</span></li>
+        </ul>
+        <p class="auth-side-title">Simulados do ENEM, questões por matéria e flashcards que você monta.</p>
+      </div>
+    </aside>
   </div>
 </body>
 </html>

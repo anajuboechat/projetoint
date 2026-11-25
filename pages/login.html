@@ -3,44 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - MedVest+</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <title>Entrar · MedVest+</title>
   <link rel="stylesheet" href="../css/auth.css">
   <script type="module" src="../js/login.js" defer></script>
   <link rel="icon" href="../assets/images/logo.png" />
 </head>
 <body>
-  <div class="auth-container">
-  <img src="../assets/images/logo.png" alt="Logo" class="logo">
+  <div class="auth-layout">
+    <main class="auth-main">
+      <a class="brand" href="./home.html"><img src="../assets/images/logo.png" alt=""><span>MedVest<b>+</b></span></a>
 
-  <h1 class="title">MedVest+</h1>
-  <h2>Entrar</h2>
-  <p>Insira os dados da sua conta:</p>
+      <div class="auth-container">
+        <h1>Bem-vindo de volta</h1>
+        <p class="auth-subtitle">Entre para continuar seus estudos.</p>
 
-  <form>
-    <input id="email" type="email" placeholder="E-mail" required>
-    <p id="email-error" class="error-message"></p>
-    <input id="password" type="password" placeholder="Senha" required>
-    <p id="password-error" class="error-message"></p>
-    <button id="submit" type="submit" class="btn-primary">Continue</button>
-  </form>
+        <button class="btn-google" type="button">
+          <img src="../assets/images/google.png" alt="">
+          Entrar com Google
+        </button>
 
-  <div class="divider"><span>ou</span></div>
+        <div class="divider"><span>ou com e-mail</span></div>
 
-  <button class="btn-google">
-    <img src="../assets/images/google.png" alt="Google">
-    Continue com Google
-  </button>  
+        <form>
+          <label for="email">E-mail</label>
+          <input id="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+          <p id="email-error" class="error-message" aria-live="polite"></p>
 
-  <p class="terms">
-    Ao clicar “continue”, está concordando com nossos 
-    <a href="#">Termos de Serviço</a> e com nossa 
-    <a href="#">Política de Privacidade</a>
-  </p>
+          <label for="password">Senha</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+          <p id="password-error" class="error-message" aria-live="polite"></p>
 
-  <p class="redirect">
-    Não tem uma conta? <a href="../pages/signin.html">Cadastrar-se</a>
-  </p>
-</div>
+          <button id="submit" type="submit" class="btn-primary">Entrar</button>
+        </form>
+
+        <p class="redirect">Ainda não tem conta? <a href="./signin.html">Criar conta grátis</a></p>
+        <p class="terms">Ao entrar, você concorda com os Termos de Serviço e a Política de Privacidade.</p>
+      </div>
+    </main>
+
+    <aside class="auth-side" aria-hidden="true">
+      <div class="auth-side-inner">
+        <p class="auth-side-title">Questões, simulados e flashcards num lugar só.</p>
+        <img src="../assets/images/celular.png" alt="">
+      </div>
+    </aside>
+  </div>
 </body>
 </html>
