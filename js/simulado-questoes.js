@@ -83,28 +83,56 @@ function createNavButtons() {
 
 function renderQuestion() {
   const q = questions[index];
-  questionEl.textContent = `${index + 1}. ${q.enunciado}`;
+  document.getElementById("questaoNumero").textContent = `Questão ${index + 1} de ${questions.length}`;
+  questionEl.textContent = q.enunciado;
 
   const letras = Object.keys(q.alternativas);
   const mapABCD = ["A", "B", "C", "D", "E"];
 
+  optionsEl.innerHTML = "";
   if (letras.length === 0) {
-    optionsEl.innerHTML = "<p style='color:red;'>Sem alternativas cadastradas</p>";
+    optionsEl.innerHTML = "<p class='sem-alternativas'>Sem alternativas cadastradas</p>";
   } else {
-    optionsEl.innerHTML = letras.map((letra, idx) => `
-      <label style="min-width:300px;"> 
-        <input type="radio" name="answer" value="${mapABCD[idx]}" ${answers[index] === mapABCD[idx] ? "checked" : ""}>
-        ${mapABCD[idx]}) ${q.alternativas[letra]}
-      </label>
-    `).join("");
+    letras.forEach((letra, idx) => {
+      const label = document.createElement("label");
+      label.className = "alt";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "answer";
+      input.value = mapABCD[idx];
+      input.checked = answers[index] === mapABCD[idx];
+      input.addEventListener("change", () => { saveAnswer(); atualizarNav(); });
+      const marca = document.createElement("span");
+      marca.className = "letra";
+      marca.textContent = mapABCD[idx];
+      const texto = document.createElement("span");
+      texto.textContent = q.alternativas[letra];
+      label.append(input, marca, texto);
+      optionsEl.appendChild(label);
+    });
   }
 
+  atualizarNav();
+  prevBtn.disabled = index === 0;
+  nextBtn.textContent = index === questions.length - 1 ? "Enviar respostas" : "Próxima";
+}
+
+function atualizarNav() {
   document.querySelectorAll(".question-buttons button").forEach((b, i) => {
     b.classList.toggle("active", i === index);
     b.classList.toggle("answered", answers[i] !== null);
+    b.setAttribute("aria-current", i === index ? "true" : "false");
   });
+  const feitas = answers.filter(a => a !== null).length;
+  document.getElementById("respondidas").textContent = `${feitas} de ${questions.length} respondidas`;
+  document.getElementById("barraRespondidas").style.width = `${questions.length ? (feitas / questions.length) * 100 : 0}%`;
+}
 
-  nextBtn.textContent = index === questions.length - 1 ? "Enviar" : "Próxima";
+// pede confirmação antes de enviar com questões em branco
+function confirmarEnvio() {
+  const emBranco = answers.filter(a => a === null).length;
+  if (emBranco === 0) return true;
+  return window.confirm(`Você deixou ${emBranco} ${emBranco === 1 ? "questão" : "questões"} em branco. Enviar mesmo assim?`);
 }
 
 function saveAnswer() {
@@ -117,7 +145,7 @@ nextBtn.addEventListener("click", () => {
   if (index < questions.length - 1) {
     index++;
     renderQuestion();
-  } else {
+  } else if (confirmarEnvio()) {
     enviarRespostas();
   }
 });
@@ -132,6 +160,7 @@ prevBtn.addEventListener("click", () => {
 
 finishBtn.addEventListener("click", () => {
   saveAnswer();
+  if (!confirmarEnvio()) return;
   enviarRespostas();
 });
 
